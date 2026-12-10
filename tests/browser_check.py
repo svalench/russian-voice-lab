@@ -23,6 +23,8 @@ with sync_playwright() as p:
     page.goto("http://127.0.0.1:8766")
     page.locator("#start").wait_for(state="visible")
     page.wait_for_function("!document.querySelector('#start').disabled")
+    assert page.locator("#pause").input_value() == "0"
+    assert page.locator("#pauseValue").inner_text() == "Без ожидания"
     page.screenshot(path=str(OUT / "desktop.png"), full_page=True)
     page.locator("#preview").click()
     page.wait_for_function("document.querySelector('#state').textContent === 'Говорю'")
@@ -35,6 +37,8 @@ with sync_playwright() as p:
     assert page.locator("#error").is_hidden(), page.locator("#error").inner_text()
     page.locator("#pause").fill("1000")
     assert page.locator("#pauseValue").inner_text() == "1000 мс"
+    page.locator("#pause").fill("0")
+    assert page.locator("#pauseValue").inner_text() == "Без ожидания"
     page.locator("#reset").click()
     page.locator("#stop").click()
     with page.expect_download() as download:

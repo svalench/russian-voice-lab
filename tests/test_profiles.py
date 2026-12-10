@@ -10,7 +10,8 @@ def test_default_small_model_and_local_neural_voice(monkeypatch):
     engine = MLXEngine()
     assert engine.llm_profile == "small"
     assert engine.model_ids["llm"] == LLM_MODELS["small"]
-    assert engine.tts_backend == "piper"
+    assert engine.tts_backend == "silero"
+    assert engine.model_ids["tts"] == "silero/v5_6_ru.pt"
 
 
 def test_profiles_use_separate_weights_and_allow_rollback(monkeypatch):

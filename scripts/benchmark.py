@@ -40,7 +40,7 @@ def main():
     parser.add_argument("--turns", type=int, default=1)
     parser.add_argument("--minutes", type=float, default=0)
     parser.add_argument("--output", default=".cache/benchmark.json")
-    parser.add_argument("--tts", choices=["qwen", "piper"], default="piper")
+    parser.add_argument("--tts", choices=["qwen", "piper", "silero"], default="silero")
     parser.add_argument("--llm", choices=list(LLM_MODELS))
     parser.add_argument("--input-cache", help="Reuse identical synthetic WAV inputs across model comparisons")
     args = parser.parse_args()

@@ -57,7 +57,7 @@ def assets():
     print("Silero VAD и ONNX Runtime скопированы в web/assets (без CDN).", flush=True)
 
 
-def models(allow_cleanup=False, llm_profile=None, only_llm=False, skip_qwen_tts=False):
+def models(allow_cleanup=False, llm_profile=None, only_llm=False, skip_qwen_tts=False, only_asr=False):
     from huggingface_hub import HfApi, snapshot_download
     api = HfApi()
     cache = ROOT / ".models"
@@ -66,7 +66,9 @@ def models(allow_cleanup=False, llm_profile=None, only_llm=False, skip_qwen_tts=
     manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
     profile = select_llm(llm_profile)
     repos = dict(MODELS, llm=LLM_MODELS[profile])
-    if only_llm:
+    if only_asr:
+        repos = {"asr": repos["asr"]}
+    elif only_llm:
         repos = {"llm": repos["llm"]}
     elif skip_qwen_tts:
         repos.pop("tts")
@@ -99,7 +101,9 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["preflight", "assets", "models"])
     parser.add_argument("--clean-build-cache", action="store_true")
     parser.add_argument("--llm", choices=list(LLM_MODELS))
-    parser.add_argument("--only-llm", action="store_true")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--only-llm", action="store_true")
+    selection.add_argument("--only-asr", action="store_true")
     parser.add_argument("--skip-qwen-tts", action="store_true")
     args = parser.parse_args()
     try:
@@ -111,7 +115,7 @@ if __name__ == "__main__":
         elif args.command == "assets":
             assets()
         else:
-            models(args.clean_build_cache, args.llm, args.only_llm, args.skip_qwen_tts)
+            models(args.clean_build_cache, args.llm, args.only_llm, args.skip_qwen_tts, args.only_asr)
     except Exception as exc:
         print(f"Подготовка остановлена: {exc}", file=sys.stderr)
         sys.exit(1)

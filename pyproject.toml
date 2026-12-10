@@ -17,6 +17,10 @@ dependencies = [
 
 [project.optional-dependencies]
 fast-voice = ["piper-tts>=1.8,<2"]
+natural-voice = ["torch==2.10.0", "num2words==0.5.14"]
+remote = ["torch==2.10.0", "num2words==0.5.14", "httpx>=0.28,<1", "python-dotenv>=1,<2"]
+knowledge = ["onnxruntime>=1.20,<2", "tokenizers>=0.21,<1", "httpx>=0.28,<1"]
+lfm = ["torch==2.10.0", "num2words==0.5.14", "httpx>=0.28,<1"]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "httpx>=0.28,<1"]

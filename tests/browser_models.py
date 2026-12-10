@@ -37,7 +37,7 @@ with sync_playwright() as p:
     page.goto("http://127.0.0.1:8765")
     page.wait_for_function("!document.querySelector('#start').disabled", timeout=120000)
     status = page.request.get('http://127.0.0.1:8765/api/status').json()
-    assert page.locator("#voice").input_value() == "Ирина"
+    assert page.locator("#voice").input_value() == status['voices'][0]
     page.locator("#start").click()
     page.wait_for_function("document.querySelector('#state').textContent === 'Слушаю вас'", timeout=30000)
     page.evaluate("window.__feedSpeech()")

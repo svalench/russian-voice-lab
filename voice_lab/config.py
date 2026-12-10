@@ -15,15 +15,32 @@ VOICES = ["Ryan", "Aiden", "Vivian", "Serena", "Uncle_Fu", "Dylan", "Eric", "Ono
 PIPER_REPO = "rhasspy/piper-voices"
 PIPER_PREFIX = "ru/ru_RU/irina/medium"
 PIPER_FILE = "ru_RU-irina-medium.onnx"
+SILERO_FILE = "v5_6_ru.pt"
+SILERO_URL = f"https://models.silero.ai/models/tts/ru/{SILERO_FILE}"
+SILERO_BYTES = 147664410
+SILERO_SHA256 = "04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e"
+SILERO_VOICES = {"Ксения": "xenia", "Бая": "baya", "Ксения 2": "kseniya", "Айдар": "aidar", "Евгений": "eugene"}
 SYSTEM_PROMPT = (
-    "Ты дружелюбный собеседник. Всегда отвечай на русском языке, естественно и кратко, "
-    "обычно одним-тремя предложениями. Не используй Markdown, списки и эмодзи: "
+    "Ты дружелюбный собеседник. Всегда отвечай на русском языке, естественно. "
+    "Не используй Markdown, списки и эмодзи: "
     "твой ответ будет произнесён вслух. Не выдумывай факты."
 )
+RESPONSE_STYLES = {
+    "brief": {"max_tokens": 256, "instruction": "Отвечай кратко, обычно одним-тремя предложениями."},
+    "detailed": {
+        "max_tokens": 768,
+        "instruction": (
+            "Давай содержательные, развёрнутые ответы: поясняй мысль и приводи полезный пример, "
+            "обычно четырьмя-восемью предложениями. На простой вопрос можно ответить короче. "
+            "Не задавай встречный вопрос вместо ответа. Если пользователь просит другую длину, учитывай это."
+        ),
+    },
+}
 
 
 def local_environment():
     os.environ["HF_HOME"] = str(ROOT / ".cache/huggingface")
+    os.environ["TORCH_HOME"] = str(ROOT / ".cache/torch")
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
